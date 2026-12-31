@@ -7,7 +7,7 @@ import type {
 } from '../types';
 import type { SpaceRepository } from './repository';
 
-const STORAGE_KEY = 'muse-space-ui-workbench:items:v1';
+const STORAGE_KEY = 'muse-spaces-ui-workbench:items:v1';
 const SIMULATED_DELAY_MS = 120;
 
 export type MockDebugState = 'normal' | 'loading' | 'empty' | 'error';

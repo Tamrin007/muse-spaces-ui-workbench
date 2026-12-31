@@ -216,7 +216,7 @@ export function MainView() {
             ミニアプリ雛形
           </h1>
           <p className="mt-1 text-[13px] leading-[1.6]" style={{ color: 'var(--muse-text-secondary)' }}>
-            SPEC.md を書き換えて自分専用の Muse Space を構築します
+            SPEC.md を書き換えて自分専用の Muse Spaces アプリを構築します
           </p>
         </div>
 

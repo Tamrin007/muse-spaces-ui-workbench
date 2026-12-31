@@ -1,4 +1,4 @@
-# muse-space-ui-workbench
+# muse-spaces-ui-workbench
 
 日本語 | [English](./README.en.md)
 
@@ -102,7 +102,7 @@ npm run verify    # 静的検証 + Playwright 4パターン自動検証を一括
 ## ディレクトリ構成
 
 ```text
-muse-space-ui-workbench/
+muse-spaces-ui-workbench/
 ├─ README.md / README.en.md
 ├─ LICENSE
 ├─ DESIGN.md                        # デザインシステム正本（@google/design.md 準拠）

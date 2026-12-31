@@ -1,6 +1,6 @@
 ---
 name: space-build
-description: Use this skill after SPEC.md is marked `status: ready` to propose the responsive 375px/1280px layout plan, obtain user approval, and implement the Muse Space mini-app under src/ following DESIGN.md and AGENTS.md.
+description: Use this skill after SPEC.md is marked `status: ready` to propose the responsive 375px/1280px layout plan, obtain user approval, and implement the Muse Spaces mini-app under src/ following DESIGN.md and AGENTS.md.
 ---
 
 # Step 1–2: 画面構成合意と雛形実装

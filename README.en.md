@@ -1,4 +1,4 @@
-# muse-space-ui-workbench
+# muse-spaces-ui-workbench
 
 [日本語](./README.md) | English
 
@@ -102,7 +102,7 @@ Both major agent instruction and skill directory conventions are supported out o
 ## Repository Structure
 
 ```text
-muse-space-ui-workbench/
+muse-spaces-ui-workbench/
 ├─ README.md / README.en.md
 ├─ LICENSE
 ├─ DESIGN.md                        # Canonical design system (@google/design.md)

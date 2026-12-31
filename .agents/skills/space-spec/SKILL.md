@@ -1,9 +1,9 @@
 ---
 name: space-spec
-description: Use this skill when starting a new Muse Space mini-app or when SPEC.md still has `status: draft` or template placeholders. Guides an interactive interview to complete SPEC.md before any implementation code is written.
+description: Use this skill when starting a new Muse Spaces mini-app or when SPEC.md still has `status: draft` or template placeholders. Guides an interactive interview to complete SPEC.md before any implementation code is written.
 ---
 
-# Step 0: Muse Space 仕様確定（`SPEC.md` 作成）
+# Step 0: Muse Spaces 仕様確定（`SPEC.md` 作成）
 
 ## 目的
 
