@@ -1,0 +1,391 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "./tokens.generated.css";
+
+/* ============================================================================
+ * Muse Spaces JP — Semantic Theme Tokens, Scoped Reset & Unlayered Utilities
+ *
+ * All palette & scale primitives come from `./tokens.generated.css` (exported
+ * from `DESIGN.md` via `npm run design:export`). Do NOT duplicate hex values.
+ *
+ * Why utilities are nested inside `.space-app-root` (unlayered):
+ * Muse Spaces host stylesheets can ship unlayered rules (e.g. `button { padding }`)
+ * that override Tailwind v4 `@layer base` and `@layer utilities`.
+ * Placing the scoped reset (0,1,0) and utilities (0,2,0) unlayered inside
+ * `.space-app-root` guarantees:
+ *   1. Host unlayered element styles are neutralized.
+ *   2. Tailwind utility classes override the scoped reset cleanly.
+ *   3. Zero styles leak outside `.space-app-root` into the Muse host shell.
+ * ============================================================================ */
+
+:root,
+.space-app-root {
+  --muse-font-sans: var(--font-body-md);
+  --muse-bg-canvas: var(--color-light-canvas);
+  --muse-bg-surface: var(--color-light-surface);
+  --muse-bg-surface-group: var(--color-light-surface-group);
+  --muse-bg-surface-subtle: var(--color-light-surface-subtle);
+  --muse-bg-surface-elevated: var(--color-light-surface);
+  --muse-bg-modal: var(--color-light-surface-group);
+  --muse-bg-modal-card: var(--color-light-surface);
+  --muse-bg-accent-subtle: var(--color-light-accent-subtle);
+  --muse-bg-success-subtle: var(--color-light-success-surface);
+  --muse-bg-warning-subtle: var(--color-light-warning-surface);
+  --muse-bg-danger-subtle: var(--color-light-danger-surface);
+
+  --muse-text-primary: var(--color-light-text-primary);
+  --muse-text-secondary: var(--color-light-text-secondary);
+  --muse-text-accent: var(--color-accent);
+  --muse-text-success: var(--color-success);
+  --muse-text-warning: var(--color-warning);
+  --muse-text-danger: var(--color-danger);
+
+  --muse-btn-primary-bg: var(--color-primary);
+  --muse-btn-primary-fg: var(--color-on-primary);
+  --muse-btn-accent-bg: var(--color-accent);
+  --muse-btn-accent-fg: var(--color-on-accent);
+
+  --muse-border-hairline: var(--color-light-border);
+  --muse-backdrop-overlay: rgba(17, 17, 17, 0.36);
+
+  --muse-motion-state: 120ms ease-out;
+  --muse-motion-enter: 220ms cubic-bezier(0.2, 0, 0, 1);
+  --muse-motion-exit: 150ms cubic-bezier(0.3, 0, 1, 1);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  .space-app-root:not([data-theme="light"]) {
+    --muse-bg-canvas: var(--color-dark-canvas);
+    --muse-bg-surface: var(--color-dark-surface);
+    --muse-bg-surface-group: var(--color-dark-surface-group);
+    --muse-bg-surface-subtle: var(--color-dark-surface-subtle);
+    --muse-bg-surface-elevated: var(--color-dark-surface-elevated);
+    --muse-bg-modal: var(--color-dark-surface);
+    --muse-bg-modal-card: var(--color-dark-surface-elevated);
+    --muse-bg-accent-subtle: var(--color-dark-accent-subtle);
+    --muse-bg-success-subtle: var(--color-dark-success-surface);
+    --muse-bg-warning-subtle: var(--color-dark-warning-surface);
+    --muse-bg-danger-subtle: var(--color-dark-danger-surface);
+
+    --muse-text-primary: var(--color-dark-text-primary);
+    --muse-text-secondary: var(--color-dark-text-secondary);
+    --muse-text-accent: var(--color-dark-accent-text);
+    --muse-text-success: var(--color-dark-success-text);
+    --muse-text-warning: var(--color-dark-warning-text);
+    --muse-text-danger: var(--color-dark-danger-text);
+
+    --muse-btn-primary-bg: var(--color-dark-primary);
+    --muse-btn-primary-fg: var(--color-dark-on-primary);
+    --muse-btn-accent-bg: var(--color-accent);
+    --muse-btn-accent-fg: var(--color-on-accent);
+
+    --muse-border-hairline: var(--color-dark-border);
+    --muse-backdrop-overlay: rgba(0, 0, 0, 0.68);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"],
+:root[data-theme="dark"] .space-app-root,
+.space-app-root[data-theme="dark"] {
+  --muse-bg-canvas: var(--color-dark-canvas);
+  --muse-bg-surface: var(--color-dark-surface);
+  --muse-bg-surface-group: var(--color-dark-surface-group);
+  --muse-bg-surface-subtle: var(--color-dark-surface-subtle);
+  --muse-bg-surface-elevated: var(--color-dark-surface-elevated);
+  --muse-bg-modal: var(--color-dark-surface);
+  --muse-bg-modal-card: var(--color-dark-surface-elevated);
+  --muse-bg-accent-subtle: var(--color-dark-accent-subtle);
+  --muse-bg-success-subtle: var(--color-dark-success-surface);
+  --muse-bg-warning-subtle: var(--color-dark-warning-surface);
+  --muse-bg-danger-subtle: var(--color-dark-danger-surface);
+
+  --muse-text-primary: var(--color-dark-text-primary);
+  --muse-text-secondary: var(--color-dark-text-secondary);
+  --muse-text-accent: var(--color-dark-accent-text);
+  --muse-text-success: var(--color-dark-success-text);
+  --muse-text-warning: var(--color-dark-warning-text);
+  --muse-text-danger: var(--color-dark-danger-text);
+
+  --muse-btn-primary-bg: var(--color-dark-primary);
+  --muse-btn-primary-fg: var(--color-dark-on-primary);
+  --muse-btn-accent-bg: var(--color-accent);
+  --muse-btn-accent-fg: var(--color-on-accent);
+
+  --muse-border-hairline: var(--color-dark-border);
+  --muse-backdrop-overlay: rgba(0, 0, 0, 0.68);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"],
+:root[data-theme="light"] .space-app-root,
+.space-app-root[data-theme="light"] {
+  --muse-bg-canvas: var(--color-light-canvas);
+  --muse-bg-surface: var(--color-light-surface);
+  --muse-bg-surface-group: var(--color-light-surface-group);
+  --muse-bg-surface-subtle: var(--color-light-surface-subtle);
+  --muse-bg-surface-elevated: var(--color-light-surface);
+  --muse-bg-modal: var(--color-light-surface-group);
+  --muse-bg-modal-card: var(--color-light-surface);
+  --muse-bg-accent-subtle: var(--color-light-accent-subtle);
+  --muse-bg-success-subtle: var(--color-light-success-surface);
+  --muse-bg-warning-subtle: var(--color-light-warning-surface);
+  --muse-bg-danger-subtle: var(--color-light-danger-surface);
+
+  --muse-text-primary: var(--color-light-text-primary);
+  --muse-text-secondary: var(--color-light-text-secondary);
+  --muse-text-accent: var(--color-accent);
+  --muse-text-success: var(--color-success);
+  --muse-text-warning: var(--color-warning);
+  --muse-text-danger: var(--color-danger);
+
+  --muse-btn-primary-bg: var(--color-primary);
+  --muse-btn-primary-fg: var(--color-on-primary);
+  --muse-btn-accent-bg: var(--color-accent);
+  --muse-btn-accent-fg: var(--color-on-accent);
+
+  --muse-border-hairline: var(--color-light-border);
+  --muse-backdrop-overlay: rgba(17, 17, 17, 0.36);
+
+  color-scheme: light;
+}
+
+/* ============================================================================
+ * Scoped Unlayered Reset (specificity 0,1,0) — neutralizes Muse host CSS
+ * ============================================================================ */
+
+body:has(> #root > .space-app-root),
+body:has(> #root > [data-dev-harness] .space-app-root) {
+  margin: 0;
+  padding: 0;
+  background-color: var(--muse-bg-canvas);
+}
+
+.space-app-root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background-color: var(--muse-bg-canvas);
+  color: var(--muse-text-primary);
+  font-family: var(--muse-font-sans);
+  font-size: var(--text-body-md);
+  line-height: var(--leading-body-md);
+  letter-spacing: var(--tracking-body-md);
+  line-break: strict;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.space-app-root[data-embed="widget"] {
+  min-height: 0;
+  background-color: transparent;
+}
+
+.space-app-root :where(*, *::before, *::after) {
+  box-sizing: border-box;
+  border: 0 solid var(--muse-border-hairline);
+}
+
+.space-app-root :where(h1, h2, h3, h4, p, ul, ol, dl, dt, dd, figure, blockquote) {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  list-style: none;
+}
+
+.space-app-root :where(h1, h2, h3, h4) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.space-app-root :where(button, input, select, textarea) {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0 solid var(--muse-border-hairline);
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-transform: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.space-app-root :where(button) {
+  cursor: pointer;
+}
+
+.space-app-root :where(button:disabled) {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.space-app-root :where(input, textarea)::placeholder {
+  color: var(--muse-text-secondary);
+  opacity: 1;
+}
+
+.space-app-root :where(img, svg) {
+  display: block;
+  max-width: 100%;
+}
+
+.space-app-root :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.space-app-root :where(:focus-visible) {
+  outline: 2px solid var(--muse-text-accent);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+ * Design System Helpers (placed before utilities so Tailwind classes can override)
+ * ============================================================================ */
+
+.space-app-root :where(.jp-headline) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: var(--tracking-sm-headline-lg);
+}
+
+.space-app-root :where(.muse-tabular) {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.space-app-root :where(.muse-card) {
+  background-color: var(--muse-bg-surface);
+  border: 1px solid var(--muse-border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.space-app-root :where(.muse-modal-shell) {
+  background-color: var(--muse-bg-modal);
+  border: 1px solid var(--muse-border-hairline);
+  border-radius: var(--radius-xl);
+}
+
+.space-app-root :where(.muse-modal-card) {
+  background-color: var(--muse-bg-modal-card);
+  border: 1px solid var(--muse-border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.space-app-root :where(.muse-btn-primary) {
+  background-color: var(--muse-btn-primary-bg);
+  color: var(--muse-btn-primary-fg);
+  border-radius: var(--radius-full);
+  min-height: 44px;
+  min-width: 44px;
+  font-size: var(--text-label-md);
+  font-weight: var(--font-weight-label-md);
+  line-height: var(--leading-label-md);
+  white-space: nowrap;
+  transition: opacity var(--muse-motion-state), transform var(--muse-motion-state);
+}
+
+.space-app-root :where(.muse-btn-accent) {
+  background-color: var(--muse-btn-accent-bg);
+  color: var(--muse-btn-accent-fg);
+  border-radius: var(--radius-full);
+  min-height: 44px;
+  min-width: 44px;
+  font-size: var(--text-label-md);
+  font-weight: var(--font-weight-label-md);
+  line-height: var(--leading-label-md);
+  white-space: nowrap;
+  transition: opacity var(--muse-motion-state), transform var(--muse-motion-state);
+}
+
+.space-app-root :where(.muse-btn-subtle) {
+  background-color: var(--muse-bg-surface-subtle);
+  color: var(--muse-text-primary);
+  border-radius: var(--radius-full);
+  min-height: 44px;
+  min-width: 44px;
+  font-size: var(--text-label-md);
+  font-weight: var(--font-weight-label-md);
+  line-height: var(--leading-label-md);
+  white-space: nowrap;
+  transition: opacity var(--muse-motion-state), transform var(--muse-motion-state);
+}
+
+.space-app-root :where(.muse-input) {
+  background-color: var(--muse-bg-surface-subtle);
+  color: var(--muse-text-primary);
+  border-radius: var(--radius-full);
+  min-height: 44px;
+  font-size: var(--text-body-md);
+  line-height: var(--leading-body-md);
+}
+
+.space-app-root :where(.muse-state-transition) {
+  transition: opacity var(--muse-motion-state), transform var(--muse-motion-state);
+}
+
+@keyframes muse-sheet-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes muse-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.space-app-root :where(.muse-animate-sheet) {
+  animation: muse-sheet-enter var(--muse-motion-enter) both;
+}
+
+.space-app-root :where(.muse-skeleton) {
+  background-color: var(--muse-bg-surface-subtle);
+  animation: muse-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* ============================================================================
+ * Scoped Unlayered Tailwind v4 Utilities (specificity 0,2,0)
+ * Overrides both Muse host CSS and the scoped reset above.
+ * ============================================================================ */
+
+.space-app-root {
+  @tailwind utilities;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-app-root,
+  .space-app-root *,
+  .space-app-root *::before,
+  .space-app-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
